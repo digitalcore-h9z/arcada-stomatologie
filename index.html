@@ -2,25 +2,20 @@
 <html lang="ro">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dentist în Pitești, fără surprize | Clinica Dentară Arcada</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tratamente dentare în Pitești | Clinica Arcada</title>
     <meta
       name="description"
-      content="Clinica Dentară Arcada din Pitești: implant, ortodonție, estetică și albire, cu prețuri și plan de tratament comunicate înainte."
+      content="Clinica Dentară Arcada din Pitești: plan de tratament scris, cu prețuri și durată, înainte să începem."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ro_RO" />
     <meta property="og:title" content="Clinica Dentară Arcada, Pitești" />
     <meta
       property="og:description"
-      content="Dentist fără surprize: știi de la început cât durează și cât costă."
+      content="Plan de tratament scris, cu prețuri și durată."
     />
-    <!-- Add og:image (1200x630, absolute URL) after publishing -->
-    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="assets/icons/favicon.svg" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Headland+One&family=Inter:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500&family=K2D&display=swap"
       rel="stylesheet"
     />
     <link
@@ -35,12 +30,20 @@
       defer
       src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"
     ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"
+    ></script>
     <script defer src="js/smooth-scroll.js"></script>
     <script defer src="js/menu.js"></script>
+    <script defer src="js/motion.js"></script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Sari la conținut</a>
-
     <header class="site-header">
       <a href="#hero-section" class="logo">Arcada</a>
       <button
@@ -63,283 +66,336 @@
           <li><a href="#services-section">Servicii</a></li>
           <li><a href="#price-section">Prețuri</a></li>
           <li><a href="#process-section">Proces</a></li>
-          <li><a href="#reviews-section">Testimoniale</a></li>
-          <li><a href="#contact-section" class="btn btn-solid">Contact</a></li>
+          <li><a href="#contact-section" class="btn solid">Contact</a></li>
         </ul>
       </nav>
     </header>
-
     <main id="main-content" tabindex="-1">
-      <section class="hero-section" id="hero-section">
+      <section class="hero section" id="hero-section">
+        <h1>Tratamente dentare în Pitești.</h1>
         <img
-          class="hero-bg"
-          src="assets/images/benyamin-bohlouli-e7MJLM5VGjY-unsplash.webp"
-          width="2880"
-          height="1924"
+          src="assets/images/instruments.webp"
           alt=""
+          width="2500"
+          height="1875"
           fetchpriority="high"
         />
-        <div class="glass hero-card">
-          <h1>Dentist în Pitești, fără surprize</h1>
+        <div class="hero-bottom">
           <p>
-            Știi de la început cât durează și cât costă. Programările încep la
-            ora stabilită, iar anestezia se face cu ac fin, ca să nu simți
-            nimic.
+            Primești un plan de tratament scris, cu prețuri și durată.
+            Programările încep la ora stabilită, iar tratamentele se fac cu
+            anestezie locală, ca să nu simți durere.
           </p>
-          <div class="btn-row">
-            <!-- TODO: point to the booking form section once it exists -->
-            <a href="#contact-section" class="btn btn-outline"
-              >Programează-te online</a
-            >
-            <a href="tel:+40248000000" class="btn btn-solid">Sună acum</a>
+          <div class="buttons">
+            <a href="#contact-section" class="btn">Programează-te online</a
+            ><a href="tel:+40248000000" class="btn solid">Sună acum</a>
           </div>
         </div>
       </section>
-
       <section class="section" id="why-section">
-        <div class="container">
-          <h2>Ți-e frică de dentist? Te înțelegem.</h2>
-          <p class="lead">
-            De obicei nu durerea te sperie cel mai tare. Te sperie așteptarea,
-            factura de la final și faptul că nu știi ce urmează. Noi le-am scos
-            pe toate trei din poveste.
-          </p>
-          <ul class="stack why-list">
-            <li class="card why-item">
+        <h2>Ce poți aștepta de la noi</h2>
+        <p>
+          Mulți oameni amână vizita la dentist din cauza așteptării, a
+          costurilor neclare sau a fricii de durere. Am organizat clinica ca să
+          reducem aceste motive.
+        </p>
+        <ul class="why">
+          <li class="why-item">
+            <img
+              src="assets/images/teeth.svg"
+              alt=""
+              width="574"
+              height="898"
+            />
+            <div>
+              <span>01</span>
               <h3>Rapid</h3>
               <p>Aștepți cel mult 10 minute față de ora programată.</p>
-            </li>
-            <li class="card why-item">
+            </div>
+          </li>
+          <li class="why-item">
+            <img
+              src="assets/images/teeth.svg"
+              alt=""
+              width="574"
+              height="898"
+            />
+            <div>
+              <span>02</span>
               <h3>Sigur</h3>
               <p>
-                Radiografie digitală, sterilizare cu aparat clasa B, anestezie
-                cu ac fin.
+                Folosim radiografie digitală, instrumente sterilizate după
+                fiecare pacient și anestezie locală.
               </p>
-            </li>
-            <li class="card why-item">
-              <h3>Profi</h3>
+            </div>
+          </li>
+          <li class="why-item">
+            <img
+              src="assets/images/teeth.svg"
+              alt=""
+              width="574"
+              height="898"
+            />
+            <div>
+              <span>03</span>
+              <h3>Profesionist</h3>
               <p>
                 Primești un plan de tratament scris, cu prețuri și durată,
                 înainte să începem.
               </p>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </li>
+        </ul>
       </section>
-
-      <section class="section about-section" id="about-section">
-        <div class="container about">
+      <section class="about" id="about-section">
+        <h2>Despre clinică</h2>
+        <div class="about-frame">
           <img
-            class="about-img"
-            src="assets/images/benyamin-bohlouli-e7MJLM5VGjY-unsplash.webp"
-            width="2880"
-            height="1924"
-            alt="Cabinet stomatologic luminos al clinicii Arcada"
-            loading="lazy"
+            src="assets/images/clinic.webp"
+            alt="Cabinetul clinicii Arcada"
+            width="2400"
+            height="1604"
           />
-          <div class="glass about-card">
-            <h2>Clinica la care ne-am fi dorit să mergem</h2>
+          <div class="about-card">
             <p>
-              Dr. Elena Ionescu a deschis Arcada în 2014, în Pitești, cu două
-              cabinete și trei reguli: programările încep la oră, prețul se
-              spune înainte, planul de tratament se dă în scris. Regulile au
-              rămas aceleași. Azi suntem 6 medici și am tratat peste 8.000 de
-              pacienți.
+              Clinica Dentară Arcada funcționează în Pitești din 2014. A fost
+              deschisă de dr. Elena Ionescu, cu două cabinete și o regulă:
+              pacientul trebuie să știe de la început cât durează și cât costă
+              tratamentul.
             </p>
             <p>
-              Echipa: Șase medici, fiecare cu domeniul lui: implanturi,
-              ortodonție, estetică dentară, tratamente generale și pediatrie. Îi
-              cunoști la prima consultație.
+              Azi lucrăm cu 6 medici și am tratat peste 8.000 de pacienți.
+              Echipa acoperă implanturi, aparate dentare, estetică dentară,
+              tratamente generale și stomatologie pentru copii. Îi cunoști pe
+              medici la prima consultație.
             </p>
           </div>
         </div>
       </section>
-
       <section class="section" id="services-section">
-        <div class="container">
-          <h2>Ce facem la Arcada</h2>
-          <ul class="services">
-            <li class="card service">
-              <img
-                src="assets/images/implant.webp"
-                width="528"
-                height="464"
-                alt="Secțiune cu un implant lângă un dinte natural"
-                loading="lazy"
-              />
-              <div>
-                <h3>Implant dentar</h3>
-                <p>
-                  Ți-a lipsit un dinte prea mult timp? Îl înlocuim cu unul care
-                  arată și se simte ca al tău.
-                </p>
-              </div>
-            </li>
-            <li class="card service">
-              <img
-                src="assets/images/ortodontie.webp"
-                width="528"
-                height="464"
-                alt="Dinți cu aparat dentar fix"
-                loading="lazy"
-              />
-              <div>
-                <h3>Ortodonție</h3>
-                <p>
-                  Aparate dentare pentru copii și adulți, pentru dinți drepți și
-                  o mușcătură corectă.
-                </p>
-              </div>
-            </li>
-            <li class="card service">
-              <img
-                src="assets/images/estetica_dentara.webp"
-                width="528"
-                height="464"
-                alt="Coroană dentară montată pe implant"
-                loading="lazy"
-              />
-              <div>
-                <h3>Estetică dentară</h3>
-                <p>
-                  Fațete și coronițe pentru un zâmbet de care nu mai trebuie să
-                  te ferești în poze.
-                </p>
-              </div>
-            </li>
-            <li class="card service">
-              <img
-                src="assets/images/albire_dentara.webp"
-                width="528"
-                height="464"
-                alt="Dinte examinat cu lupa"
-                loading="lazy"
-              />
-              <div>
-                <h3>Albire dentară</h3>
-                <p>Câteva nuanțe mai deschis, într-o singură ședință.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="price-section">
-        <div class="container">
-          <h2>Prețurile, pe față</h2>
-          <ul class="stack price-list">
-            <li class="card price-row">
-              <span>Consultație</span><strong>100 lei</strong>
-            </li>
-            <li class="card price-row">
-              <span>Igienizare</span><strong>250 lei</strong>
-            </li>
-            <li class="card price-row">
-              <span>Obturație</span><strong>de la 200 lei</strong>
-            </li>
-            <li class="card price-row">
-              <span>Albire dentară</span><strong>800 lei</strong>
-            </li>
-            <li class="card price-row">
-              <span>Coroană dentară</span><strong>de la 900 lei</strong>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" id="process-section">
-        <div class="container">
-          <h2>Cum decurge totul</h2>
-          <ol class="card process">
-            <li>
-              <h3>Te programezi.</h3>
-              <p>Online sau la telefon, cum îți e mai simplu.</p>
-            </li>
-            <li>
-              <h3>Vii la consultație.</h3>
+        <h2>Ce facem la Arcada</h2>
+        <ul class="services">
+          <li class="service">
+            <img
+              src="assets/images/implant.webp"
+              alt=""
+              loading="lazy"
+              width="1000"
+              height="916"
+            />
+            <div>
+              <h3>Implant dentar</h3>
               <p>
-                Facem o radiografie digitală și vedem împreună ce e de făcut.
+                Înlocuiește un dinte lipsă cu un implant care arată și
+                funcționează ca un dinte natural.
               </p>
-            </li>
-            <li>
-              <h3>Primești planul scris.</h3>
-              <p>Cu prețuri, număr de ședințe și durată. Fără cifre ascunse.</p>
-            </li>
-            <li>
-              <h3>Începem tratamentul.</h3>
-              <p>La ora stabilită, pe programări respectate.</p>
-            </li>
-            <li>
-              <h3>Revii la control.</h3>
-              <p>Ne asigurăm că totul e în regulă și că rămâne așa.</p>
-            </li>
-          </ol>
-        </div>
+            </div>
+            <span aria-hidden="true">01</span>
+          </li>
+          <li class="service">
+            <img
+              src="assets/images/braces.webp"
+              alt=""
+              loading="lazy"
+              width="1024"
+              height="724"
+            />
+            <div>
+              <h3>Aparate dentare</h3>
+              <p>
+                Pentru copii și adulți, pentru poziționarea corectă a dinților
+                și a mușcăturii.
+              </p>
+            </div>
+            <span aria-hidden="true">02</span>
+          </li>
+          <li class="service">
+            <img
+              src="assets/images/aesthetics.webp"
+              alt=""
+              loading="lazy"
+              width="650"
+              height="650"
+            />
+            <div>
+              <h3>Estetică dentară</h3>
+              <p>Fațete și coroane care îmbunătățesc aspectul dinților.</p>
+            </div>
+            <span aria-hidden="true">03</span>
+          </li>
+          <li class="service">
+            <img
+              src="assets/images/whitening.webp"
+              alt=""
+              loading="lazy"
+              width="1024"
+              height="1024"
+            />
+            <div>
+              <h3>Albire dentară</h3>
+              <p>
+                Dinți cu câteva nuanțe mai deschise, într-o singură ședință.
+              </p>
+            </div>
+            <span aria-hidden="true">04</span>
+          </li>
+          <li class="service">
+            <img
+              src="assets/images/instruments.webp"
+              alt=""
+              loading="lazy"
+              width="2500"
+              height="1875"
+            />
+            <div>
+              <h3>Tratamente generale</h3>
+              <p>
+                Consultații, curățare profesională, plombe și tratamente de
+                canal, inclusiv pentru copii.
+              </p>
+            </div>
+            <span aria-hidden="true">05</span>
+          </li>
+        </ul>
       </section>
-
-      <section class="section" id="reviews-section">
-        <div class="container">
-          <h2>Ce spun cei care au venit deja</h2>
-          <div class="stack reviews">
-            <figure class="card review">
-              <blockquote>
-                <p>
-                  „Mi-a fost frică de implant luni de zile. În cabinet am stat
-                  mai puțin decât la coadă la bancă, și nu am simțit nimic.”
-                </p>
-              </blockquote>
-              <figcaption>Andreea, 34 de ani</figcaption>
-            </figure>
-            <figure class="card review">
-              <blockquote>
-                <p>
-                  „Am făcut albirea într-o pauză de prânz. M-am întors la birou
-                  cu un zâmbet nou, iar colegii au crezut că am fost în
-                  concediu.”
-                </p>
-              </blockquote>
-              <figcaption>Mihai, 42 de ani</figcaption>
-            </figure>
-            <figure class="card review">
-              <blockquote>
-                <p>„Vin cu amândoi copiii și nu mai plânge nimeni. Nici eu.”</p>
-              </blockquote>
-              <figcaption>Cristina, mamă a doi copii</figcaption>
-            </figure>
+      <section class="section prices" id="price-section">
+        <h2>Prețuri</h2>
+        <p>
+          Prețurile de mai jos sunt orientative. Prețul final apare în planul de
+          tratament scris, după consultație.
+        </p>
+        <dl class="paper">
+          <div>
+            <dt>Consultație:</dt>
+            <dd>100 lei</dd>
           </div>
-        </div>
+          <div>
+            <dt>Curățare profesională:</dt>
+            <dd>250 lei</dd>
+          </div>
+          <div>
+            <dt>Plombă:</dt>
+            <dd>200 lei</dd>
+          </div>
+          <div>
+            <dt>Tratament de canal:</dt>
+            <dd>de la 400 lei</dd>
+          </div>
+          <div>
+            <dt>Albire dentară:</dt>
+            <dd>800 lei</dd>
+          </div>
+          <div>
+            <dt>Coroană dentară:</dt>
+            <dd>de la 900 lei</dd>
+          </div>
+          <div>
+            <dt>Fațetă dentară:</dt>
+            <dd>de la 1.200 lei</dd>
+          </div>
+          <div>
+            <dt>Implant dentar:</dt>
+            <dd>de la 2.500 lei</dd>
+          </div>
+          <div>
+            <dt>Aparat dentar fix:</dt>
+            <dd>de la 3.500 lei</dd>
+          </div>
+        </dl>
       </section>
-
+      <section class="section" id="process-section">
+        <h2>Cum decurge tratamentul</h2>
+        <ol class="steps">
+          <li>
+            <h3><span aria-hidden="true">1</span> Te programezi</h3>
+            <p>Online sau la telefon, după cum preferi.</p>
+            <svg class="arrow" viewBox="0 0 600 96" aria-hidden="true">
+              <path d="M40 8 560 84M538 68l22 16-27 4" />
+            </svg>
+          </li>
+          <li>
+            <h3><span aria-hidden="true">2</span> Vii la consultație</h3>
+            <p>
+              Facem o radiografie digitală și stabilim împreună ce tratament
+              este necesar.
+            </p>
+            <svg class="arrow" viewBox="0 0 600 96" aria-hidden="true">
+              <path d="M40 8 560 84M538 68l22 16-27 4" />
+            </svg>
+          </li>
+          <li>
+            <h3><span aria-hidden="true">3</span> Primești planul scris</h3>
+            <p>
+              Facem o radiografie digitală și stabilim împreună ce tratament
+              este necesar.
+            </p>
+            <svg class="arrow" viewBox="0 0 600 96" aria-hidden="true">
+              <path d="M40 8 560 84M538 68l22 16-27 4" />
+            </svg>
+          </li>
+          <li>
+            <h3><span aria-hidden="true">4</span> Începem tratamentul</h3>
+            <p>Programările încep la ora stabilită.</p>
+            <svg class="arrow" viewBox="0 0 600 96" aria-hidden="true">
+              <path d="M40 8 560 84M538 68l22 16-27 4" />
+            </svg>
+          </li>
+          <li>
+            <h3><span aria-hidden="true">5</span> Revii la control</h3>
+            <p>Verificăm rezultatul și starea dinților după tratament.</p>
+          </li>
+        </ol>
+      </section>
       <section class="section" id="contact-section">
-        <div class="container">
-          <h2>Un zâmbet nou începe cu o programare de 10 secunde.</h2>
-          <p class="lead">Alege ziua, noi ne ocupăm de restul.</p>
-          <address class="card contact-card">
-            <dl>
-              <dt>Adresa:</dt>
-              <dd>Strada Victoriei 12, Pitești</dd>
-              <dt>Telefon:</dt>
-              <dd><a href="tel:+40248000000">0248 000 000</a></dd>
-              <dt>E-mail:</dt>
-              <dd>
-                <a href="mailto:contact@clinicaarcada.ro"
-                  >contact@clinicaarcada.ro</a
-                >
-              </dd>
-              <dt>Program:</dt>
-              <dd>luni-vineri 9:00-19:00, sâmbătă 9:00-14:00</dd>
-            </dl>
-          </address>
-          <div class="btn-row contact-actions">
-            <!-- TODO: point to the booking form section once it exists -->
-            <a href="#contact-section" class="btn btn-outline"
-              >Programează-te online</a
-            >
-            <a href="tel:+40248000000" class="btn btn-solid"
-              >Sună acum 0248 000 000</a
-            >
-          </div>
-        </div>
+        <h2>Programează o consultație</h2>
+        <p>
+          Alege ziua care ți se potrivește. Te sunăm în cel mult 2 ore, în
+          program, ca să confirmăm ora.
+        </p>
+        <a href="tel:+40248000000" class="btn solid call"
+          >Sună acum: 0248 000 000</a
+        >
+        <form class="form">
+          <label
+            >Nume:<input
+              name="name"
+              autocomplete="name"
+              placeholder="Cum te cheamă?"
+              required
+          /></label>
+          <label
+            >Telefon:<input
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              placeholder="Numărul tău de telefon"
+              pattern="[0-9 +]{10,15}"
+              required
+          /></label>
+          <label
+            >Serviciu:<select name="service" required>
+              <option value="">Ce te interesează?</option>
+              <option>Implant dentar</option>
+              <option>Aparate dentare</option>
+              <option>Estetică dentară</option>
+              <option>Albire dentară</option>
+              <option>Tratamente generale</option>
+            </select></label
+          >
+          <label
+            >Mesaj (opțional):<textarea
+              name="message"
+              rows="4"
+              placeholder="Vrei să ne spui ceva în plus?"
+            ></textarea>
+          </label>
+          <label class="consent"
+            ><input type="checkbox" required /> Sunt de acord cu prelucrarea
+            datelor mele, conform Politicii de confidențialitate.</label
+          >
+          <button class="btn">Trimite</button>
+          <p class="status" role="status"></p>
+        </form>
       </section>
     </main>
   </body>

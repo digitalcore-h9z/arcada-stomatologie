@@ -31,3 +31,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 desktop.addEventListener("change", () => setMenu(false));
+
+// Demo form: nothing is sent until a real form service is connected
+document.querySelector(".form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  event.target.querySelector(".status").textContent = "Site demonstrativ: formularul nu trimite încă datele.";
+});

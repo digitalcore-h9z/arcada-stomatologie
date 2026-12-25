@@ -1,10 +1,13 @@
-// Smooth scrolling with Lenis. Native scroll stays if the user prefers reduced motion
-// or if the library could not be loaded from the CDN.
+// Lenis smooth scroll, driven by the GSAP ticker so both share one animation loop
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!reducedMotion && window.Lenis) {
-  // Other scripts (menu.js) use window.lenis to stop and start the scroll
-  window.lenis = new Lenis({ autoRaf: true, anchors: true });
+  window.lenis = new Lenis({ anchors: true, autoRaf: !window.gsap });
+  if (window.gsap) {
+    lenis.on("scroll", () => window.ScrollTrigger?.update());
+    gsap.ticker.add((time) => lenis.raf(time * 1000)); // GSAP gives seconds, Lenis wants ms
+    gsap.ticker.lagSmoothing(0);
+  }
 }
 
 // Keyboard users: the skip link must also move the focus to the content
